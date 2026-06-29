@@ -1,0 +1,196 @@
+@import "tailwindcss";
+
+:root {
+  --sand: #fff1e7;
+  --sky: #b5d2e6;
+  --marine: #326080;
+  --marine-deep: #21455e;
+  --clay: #805232;
+  --clay-deep: #623d25;
+  --ink: #2b2622;
+
+  --sand-rgb: 255, 241, 231;
+
+  --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--sand);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Reveal on scroll ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.9s var(--ease-silk), transform 0.9s var(--ease-silk);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.08s; }
+.reveal-delay-2 { transition-delay: 0.16s; }
+.reveal-delay-3 { transition-delay: 0.24s; }
+.reveal-delay-4 { transition-delay: 0.32s; }
+
+/* ---------- Hero horizon drift (signature element) ---------- */
+@keyframes driftA {
+  0%, 100% { transform: translate(-6%, -4%) scale(1); }
+  50% { transform: translate(4%, 6%) scale(1.12); }
+}
+@keyframes driftB {
+  0%, 100% { transform: translate(5%, 5%) scale(1.05); }
+  50% { transform: translate(-5%, -3%) scale(0.95); }
+}
+.horizon-blob-a {
+  animation: driftA 22s ease-in-out infinite;
+}
+.horizon-blob-b {
+  animation: driftB 26s ease-in-out infinite;
+}
+
+@keyframes riseFadeIn {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero-rise {
+  animation: riseFadeIn 1s var(--ease-silk) both;
+}
+
+@keyframes softPulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+.scroll-cue {
+  animation: softPulse 2.2s ease-in-out infinite;
+}
+
+/* ---------- Marquee for reviews ---------- */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee 48s linear infinite;
+}
+.marquee-pause:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* ---------- Card lift ---------- */
+.product-card {
+  transition: transform 0.5s var(--ease-silk), box-shadow 0.5s var(--ease-silk);
+}
+.product-card:hover {
+  transform: translateY(-8px);
+}
+
+/* ---------- Button shimmer ---------- */
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.btn-shimmer::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -150%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 100%
+  );
+  transform: skewX(-18deg);
+  transition: left 0.7s var(--ease-silk);
+}
+.btn-shimmer:hover::after {
+  left: 150%;
+}
+
+/* ---------- Wordmark click feedback ---------- */
+@keyframes tapPulse {
+  0% { transform: scale(1); }
+  40% { transform: scale(0.94); }
+  100% { transform: scale(1); }
+}
+.tap-pulse {
+  animation: tapPulse 0.22s var(--ease-silk);
+}
+
+/* ---------- Admin drawer ---------- */
+@keyframes drawerIn {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+.drawer-in {
+  animation: drawerIn 0.45s var(--ease-silk) both;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.fade-in {
+  animation: fadeIn 0.3s ease both;
+}
+
+@keyframes modalRise {
+  from { opacity: 0; transform: translateY(24px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.modal-rise {
+  animation: modalRise 0.4s var(--ease-silk) both;
+}
+
+/* ---------- Scrollbar (subtle, brand-tinted) ---------- */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--sand);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--sky);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--marine);
+}
+
+/* ---------- Focus visibility ---------- */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--marine);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
